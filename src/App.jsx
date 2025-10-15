@@ -16,7 +16,7 @@ function App() {
       <ScrollToTop />
       <div className="min-h-screen bg-gray-50 flex flex-col">
         <Navbar />
-        <main className="flex-grow">
+        <main id="contenu" role="main" className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/comparaison-outils" element={<ToolComparison />} />
@@ -34,3 +34,4 @@ function App() {
 }
 
 export default App
+

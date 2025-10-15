@@ -6,7 +6,7 @@ const Footer = () => {
           <div className="md:col-span-2">
             <div className="flex items-center space-x-3 mb-4">
               <div className="bg-gradient-to-r from-primary to-secondary p-2 rounded-lg">
-                <i className="fas fa-leaf text-white text-xl"></i>
+                <i className="fas fa-leaf text-white text-xl" aria-hidden="true"></i>
               </div>
               <div>
                 <div className="text-lg font-bold">Numérique Responsable</div>
@@ -19,11 +19,11 @@ const Footer = () => {
             </p>
             <div className="flex space-x-4">
               <div className="bg-primary/20 px-4 py-2 rounded-lg">
-                <i className="fas fa-leaf mr-2 text-primary"></i>
+                <i className="fas fa-leaf mr-2 text-primary" aria-hidden="true"></i>
                 <span className="text-sm">Écoconception</span>
               </div>
               <div className="bg-purple-500/20 px-4 py-2 rounded-lg">
-                <i className="fas fa-universal-access mr-2 text-purple-400"></i>
+                <i className="fas fa-universal-access mr-2 text-purple-400" aria-hidden="true"></i>
                 <span className="text-sm">Accessibilité</span>
               </div>
             </div>
@@ -31,32 +31,34 @@ const Footer = () => {
 
           <div>
             <h3 className="font-bold text-lg mb-4">Navigation</h3>
-            <ul className="space-y-2 text-gray-400">
-              <li>
-                <a href="/" className="hover:text-primary transition-colors">
-                  <i className="fas fa-home mr-2"></i>
-                  Accueil
-                </a>
-              </li>
-              <li>
-                <a href="/comparaison-outils" className="hover:text-primary transition-colors">
-                  <i className="fas fa-chart-bar mr-2"></i>
-                  Analyse des Outils
-                </a>
-              </li>
-              <li>
-                <a href="/rgesn" className="hover:text-primary transition-colors">
-                  <i className="fas fa-leaf mr-2"></i>
-                  Stratégie RGESN
-                </a>
-              </li>
-              <li>
-                <a href="/conclusion" className="hover:text-primary transition-colors">
-                  <i className="fas fa-rocket mr-2"></i>
-                  Plan d'Action
-                </a>
-              </li>
-            </ul>
+            <nav aria-label="Navigation de pied de page">
+              <ul className="space-y-2 text-gray-400">
+                <li>
+                  <a href="/" className="hover:text-primary transition-colors">
+                  <i className="fas fa-home mr-2" aria-hidden="true"></i>
+                    Accueil
+                  </a>
+                </li>
+                <li>
+                  <a href="/comparaison-outils" className="hover:text-primary transition-colors">
+                  <i className="fas fa-chart-bar mr-2" aria-hidden="true"></i>
+                    Analyse des Outils
+                  </a>
+                </li>
+                <li>
+                  <a href="/rgesn" className="hover:text-primary transition-colors">
+                  <i className="fas fa-leaf mr-2" aria-hidden="true"></i>
+                    Stratégie RGESN
+                  </a>
+                </li>
+                <li>
+                  <a href="/conclusion" className="hover:text-primary transition-colors">
+                  <i className="fas fa-rocket mr-2" aria-hidden="true"></i>
+                    Plan d'Action
+                  </a>
+                </li>
+              </ul>
+            </nav>
           </div>
 
           <div>
@@ -69,7 +71,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className="hover:text-primary transition-colors"
                 >
-                  <i className="fas fa-external-link-alt mr-2"></i>
+                  <i className="fas fa-external-link-alt mr-2" aria-hidden="true"></i>
                   RGESN
                 </a>
               </li>
@@ -80,7 +82,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className="hover:text-primary transition-colors"
                 >
-                  <i className="fas fa-external-link-alt mr-2"></i>
+                  <i className="fas fa-external-link-alt mr-2" aria-hidden="true"></i>
                   RGAA
                 </a>
               </li>
@@ -91,7 +93,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className="hover:text-primary transition-colors"
                 >
-                  <i className="fas fa-external-link-alt mr-2"></i>
+                  <i className="fas fa-external-link-alt mr-2" aria-hidden="true"></i>
                   Website Carbon
                 </a>
               </li>
@@ -102,7 +104,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className="hover:text-primary transition-colors"
                 >
-                  <i className="fas fa-external-link-alt mr-2"></i>
+                  <i className="fas fa-external-link-alt mr-2" aria-hidden="true"></i>
                   WAVE
                 </a>
               </li>
@@ -116,15 +118,15 @@ const Footer = () => {
             </div>
             <div className="flex items-center space-x-6 text-sm text-gray-400">
               <div className="flex items-center">
-                <i className="fas fa-leaf text-primary mr-2"></i>
+                <i className="fas fa-leaf text-primary mr-2" aria-hidden="true"></i>
                 <span>Site éco-conçu</span>
               </div>
               <div className="flex items-center">
-                <i className="fas fa-universal-access text-purple-400 mr-2"></i>
+                <i className="fas fa-universal-access text-purple-400 mr-2" aria-hidden="true"></i>
                 <span>Accessible WCAG AA</span>
               </div>
               <div className="flex items-center">
-                <i className="fas fa-check-circle text-green-400 mr-2"></i>
+                <i className="fas fa-check-circle text-green-400 mr-2" aria-hidden="true"></i>
                 <span>Conforme RGAA</span>
               </div>
             </div>

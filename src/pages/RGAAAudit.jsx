@@ -31,7 +31,7 @@ const RGAAAudit = () => {
       theme: 'Images',
       critere: '1.1 - Chaque image a-t-elle une alternative textuelle ?',
       conforme: 'Non conforme',
-      observations: '12 images sans attribut alt, 3 alt vides sur images informatives',
+      observations: "Logo lié sans attribut alt; pictogrammes décoratifs non neutralisés (alt='') dans les sections Brèves/accès rapides",
       outils: 'WAVE, Inspection manuelle',
       color: 'red'
     },
@@ -39,56 +39,56 @@ const RGAAAudit = () => {
       theme: 'Couleurs',
       critere: '3.2 - Le contraste entre texte et arrière-plan est-il suffisant ?',
       conforme: 'Partiellement conforme',
-      observations: 'Boutons CTA : ratio 3.2:1 (insuffisant), texte principal : 7.1:1 (conforme)',
-      outils: 'Contrast Checker, DevTools',
+      observations: '9 erreurs de contraste identifiées (badges/icônes/accès rapides). Objectif ≥ 4.5:1 pour texte normal',
+      outils: 'WAVE, Contrast Checker',
       color: 'orange'
     },
     {
       theme: 'Structure',
-      critere: '9.1 - L\'information est-elle structurée par l\'utilisation appropriée de titres ?',
-      conforme: 'Conforme',
-      observations: 'Hiérarchie h1-h6 respectée, un seul h1 par page',
+      critere: "9.1 - L'information est-elle structurée par l'utilisation appropriée de titres ?",
+      conforme: 'À vérifier',
+      observations: 'Vérifier la continuité H2/H3 notamment sur la section « Brèves »; absence de saut de niveau sur l’ensemble de la page',
       outils: 'HeadingsMap, Inspection manuelle',
-      color: 'green'
+      color: 'orange'
     },
     {
-      theme: 'Navigation',
-      critere: '12.1 - Chaque ensemble de pages dispose-t-il de deux systèmes de navigation différents ?',
-      conforme: 'Conforme',
-      observations: 'Menu principal + plan du site + moteur de recherche',
-      outils: 'Navigation manuelle',
-      color: 'green'
+      theme: 'Navigation et Liens',
+      critere: '12.x - Les mécanismes de navigation et les liens sont-ils cohérents et compréhensibles ?',
+      conforme: 'Partiellement conforme',
+      observations: 'Risque de liens redondants (carte cliquable + « En savoir plus »). Lien d’évitement: aria-labelledby cassé',
+      outils: 'WAVE, Inspection manuelle',
+      color: 'orange'
     },
     {
       theme: 'Formulaires',
       critere: '11.1 - Chaque champ de formulaire a-t-il une étiquette ?',
-      conforme: 'Non conforme',
-      observations: '5 champs sans label associé, placeholders utilisés à la place',
-      outils: 'WAVE, Inspection code',
-      color: 'red'
+      conforme: 'Non applicable',
+      observations: 'Aucun formulaire audité sur la page analysée',
+      outils: 'N/A',
+      color: 'green'
     }
   ]
 
   const recommendations = [
     {
       theme: 'Images',
-      solution: 'Ajouter des attributs alt descriptifs à toutes les images informatives',
+      solution: 'Ajouter un alt pertinent sur le logo lié; neutraliser les pictogrammes décoratifs avec alt=""',
       acteurs: 'Développeurs, Rédacteurs de contenu',
-      example: '<img src="produit.jpg" alt="Smartphone XYZ noir 128Go avec écran 6.5 pouces">',
+      example: '<a href="/"><img src="logo.png" alt="Ville de Savigny-le-Temple"></a>\n<img src="pictogramme.svg" alt="">',
       priority: 1
     },
     {
       theme: 'Couleurs',
-      solution: 'Augmenter le contraste des boutons CTA à minimum 4.5:1',
+      solution: 'Corriger les 9 contrastes faibles pour atteindre ≥ 4.5:1 (texte normal) et ≥ 3:1 (gros texte)',
       acteurs: 'Designers, Développeurs',
-      example: 'Passer de #999 à #595959 sur fond blanc pour atteindre ratio 4.6:1',
+      example: 'Ex: color: #595959 sur fond #FFFFFF (≈4.6:1) à la place de #999999',
       priority: 1
     },
     {
-      theme: 'Formulaires',
-      solution: 'Associer chaque input à un label avec l\'attribut for',
+      theme: 'Navigation/ARIA',
+      solution: 'Remplacer aria-labelledby cassé par aria-label ou créer l’élément référencé',
       acteurs: 'Développeurs',
-      example: '<label for="email">Adresse email</label>\n<input type="email" id="email" name="email">',
+      example: '<nav aria-label="Liens d\'évitement">...<\/nav>\n<!-- ou -->\n<span id="skip-links-label">Liens d\'évitement</span>',
       priority: 1
     }
   ]
@@ -111,6 +111,18 @@ const RGAAAudit = () => {
           <p className="text-xl">
             Référentiel Général d'Amélioration de l'Accessibilité
           </p>
+          <div className="mt-4">
+            <a
+              href="https://www.savigny-le-temple.fr/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center bg-white/20 px-3 py-1 rounded-full text-sm hover:bg-white/30 transition"
+            >
+              <i className="fas fa-link mr-2" aria-hidden="true"></i>
+              Site audité: savigny-le-temple.fr
+              <i className="fas fa-external-link-alt ml-2 text-xs" aria-hidden="true"></i>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -257,13 +269,14 @@ const RGAAAudit = () => {
         </h2>
         <div className="overflow-x-auto">
           <table className="min-w-full bg-white shadow-md rounded-lg overflow-hidden">
+            <caption className="sr-only">Tableau détaillé des critères RGAA évalués avec thème, critère, conformité, observations et outils utilisés.</caption>
             <thead className="bg-indigo-600 text-white">
               <tr>
-                <th className="px-6 py-4 text-left font-semibold">Thème RGAA</th>
-                <th className="px-6 py-4 text-left font-semibold">Critère</th>
-                <th className="px-6 py-4 text-left font-semibold">Conforme ?</th>
-                <th className="px-6 py-4 text-left font-semibold">Preuves/Observations</th>
-                <th className="px-6 py-4 text-left font-semibold">Outils utilisés</th>
+                <th scope="col" className="px-6 py-4 text-left font-semibold">Thème RGAA</th>
+                <th scope="col" className="px-6 py-4 text-left font-semibold">Critère</th>
+                <th scope="col" className="px-6 py-4 text-left font-semibold">Conforme ?</th>
+                <th scope="col" className="px-6 py-4 text-left font-semibold">Preuves/Observations</th>
+                <th scope="col" className="px-6 py-4 text-left font-semibold">Outils utilisés</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
@@ -286,6 +299,23 @@ const RGAAAudit = () => {
               ))}
             </tbody>
           </table>
+        </div>
+      </div>
+
+      {/* Correspondance WAVE → RGAA */}
+      <div className="section-container">
+        <h2 className="section-title text-center">
+          <i className="fas fa-link mr-2"></i>
+          Correspondance WAVE → RGAA
+        </h2>
+        <div className="card max-w-5xl mx-auto">
+          <ul className="space-y-2 text-sm text-gray-700">
+            <li>• <strong>Images (RGAA 1.1)</strong> ↔ WAVE « Image liée sans alt (logo) » et pictogrammes: ajouter alt pertinent ou alt="" si décoratifs.</li>
+            <li>• <strong>Couleurs (RGAA 3.2)</strong> ↔ WAVE « 9 contrastes »: viser ≥ 4.5:1 (texte normal), ≥ 3:1 (gros texte).</li>
+            <li>• <strong>Structuration (RGAA 9.x)</strong> ↔ WAVE « Niveaux de titres à vérifier »: continuité H1 → H2 → H3 sans saut.</li>
+            <li>• <strong>Navigation/Liens (RGAA 12.x)</strong> ↔ WAVE « Liens redondants »: éviter carte cliquable + lien identique; libellés descriptifs.</li>
+            <li>• <strong>Comportements/ARIA (RGAA 7.x/8.x)</strong> ↔ WAVE « Référence ARIA cassée »: remplacer aria-labelledby cassé par aria-label ou créer l’ID manquant.</li>
+          </ul>
         </div>
       </div>
 

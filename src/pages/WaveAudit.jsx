@@ -2,74 +2,82 @@ const WaveAudit = () => {
   const auditData = [
     {
       type: 'Erreur',
-      element: 'Image sans texte alternatif',
-      localisation: 'Page d\'accueil - Logo principal',
-      impact: 'Les utilisateurs de lecteurs d\'écran ne peuvent pas identifier l\'image',
-      solution: 'Ajouter un attribut alt descriptif : alt="Logo de l\'entreprise"',
+      element: 'Image liée sans texte alternatif (logo)',
+      localisation: 'En-tête - Logo "Ville de Savigny-le-Temple"',
+      impact: 'Impossible d’identifier le lien/brand au lecteur d’écran',
+      solution: 'Ajouter alt="Ville de Savigny-le-Temple" sur l\'image liée',
       color: 'red'
     },
     {
       type: 'Erreur',
-      element: 'Contraste insuffisant',
-      localisation: 'Bouton CTA principal',
-      impact: 'Texte difficile à lire pour les personnes malvoyantes',
-      solution: 'Augmenter le contraste à un ratio minimum de 4.5:1 (WCAG AA)',
-      color: 'red'
-    },
-    {
-      type: 'Erreur',
-      element: 'Liens non descriptifs',
-      localisation: 'Footer - Liens "Cliquez ici"',
-      impact: 'Navigation confuse pour les utilisateurs de technologies d\'assistance',
-      solution: 'Remplacer par des textes descriptifs : "Consulter nos mentions légales"',
+      element: 'Référence ARIA cassée',
+      localisation: 'En-tête - aria-labelledby="skip-links-label"',
+      impact: 'Annonce incomplète/incohérente des liens d\'évitement',
+      solution: 'Créer un élément avec id="skip-links-label" ou remplacer par un libellé visible',
       color: 'red'
     },
     {
       type: 'Alerte',
-      element: 'Titre h1 manquant',
-      localisation: 'Page de contact',
-      impact: 'Structure de page mal définie, navigation difficile',
-      solution: 'Ajouter un titre h1 principal pour la page',
+      element: 'Contrastes très faibles (x9)',
+      localisation: 'Badges/icônes et éléments colorés (accès rapides, pictos, boutons)',
+      impact: 'Lisibilité réduite, difficulté pour malvoyants',
+      solution: 'Augmenter le contraste (≥4.5:1) ou ajouter un texte contrasté suffisant',
       color: 'orange'
     },
     {
       type: 'Alerte',
-      element: 'Labels de formulaire manquants',
-      localisation: 'Formulaire d\'inscription',
-      impact: 'Champs de formulaire non identifiables par les lecteurs d\'écran',
-      solution: 'Associer chaque input à un label avec l\'attribut for',
+      element: 'Liens redondants',
+      localisation: 'Cartes d’actualité et potentiellement pied de page',
+      impact: 'Répétition de liens vers la même destination, confusion à la lecture de la liste des liens',
+      solution: 'Éviter carte cliquable + lien identique; garder un seul lien descriptif',
+      color: 'orange'
+    },
+    {
+      type: 'Alerte',
+      element: 'Niveau de titre à vérifier',
+      localisation: 'Section « Brèves » (H2/H3), autres sections',
+      impact: 'Risque de saut de niveau, structure moins prévisible',
+      solution: 'Garantir une hiérarchie continue (H1 > H2 > H3 …)',
+      color: 'orange'
+    },
+    {
+      type: 'Alerte',
+      element: 'Accesskey présent',
+      localisation: 'Global (1 occurrence)',
+      impact: 'Conflits possibles avec raccourcis système/AT',
+      solution: 'Supprimer les accesskeys ou documenter soigneusement',
       color: 'orange'
     },
     {
       type: 'À vérifier',
-      element: 'Ordre de tabulation',
-      localisation: 'Navigation principale',
-      impact: 'Navigation au clavier potentiellement non logique',
-      solution: 'Vérifier et ajuster l\'ordre de tabulation avec tabindex si nécessaire',
+      element: 'Ordre de tabulation au clavier',
+      localisation: 'Navigation principale et cartes cliquables',
+      impact: 'Parcours non linéaire possible, gêne pour la navigation clavier',
+      solution: 'Vérifier l’ordre naturel du DOM; éviter tabindex positif; s’assurer que les cartes ne piègent pas le focus',
       color: 'blue'
     }
   ]
 
   const criticalErrors = [
     {
-      error: 'Images sans attribut alt',
-      before: '<img src="logo.png">',
-      after: '<img src="logo.png" alt="Logo de l\'entreprise XYZ">',
-      explanation: 'L\'attribut alt permet aux lecteurs d\'écran de décrire l\'image aux utilisateurs malvoyants. Il est essentiel pour l\'accessibilité et le référencement.',
+      error: 'Image liée sans attribut alt (logo)',
+      before: '<a href="/"><img src="logo.png"></a>',
+      after: '<a href="/"><img src="logo.png" alt="Ville de Savigny-le-Temple"></a>',
+      explanation: 'L\'alt sur le logo lié permet d\'annoncer correctement la marque et la destination du lien.',
       impact: 'Critique'
     },
     {
-      error: 'Contraste de couleurs insuffisant',
-      before: 'color: #999 sur background: #fff (ratio 2.8:1)',
-      after: 'color: #595959 sur background: #fff (ratio 4.6:1)',
-      explanation: 'Un contraste minimum de 4.5:1 est requis pour le texte normal selon les WCAG 2.1 niveau AA. Cela garantit la lisibilité pour les personnes malvoyantes.',
+      error: 'Contrastes très faibles (exemple)',
+      before: 'couleur texte/badge avec ratio < 3:1',
+      after: 'couleur ajustée pour atteindre ≥ 4.5:1 (texte normal)',
+      explanation: 'Améliore la lisibilité, en particulier pour les personnes malvoyantes, et respecte WCAG 2.1 AA.',
       impact: 'Critique'
     },
     {
-      error: 'Liens non descriptifs',
-      before: '<a href="/legal">Cliquez ici</a>',
-      after: '<a href="/legal">Consulter nos mentions légales</a>',
-      explanation: 'Les lecteurs d\'écran listent souvent tous les liens d\'une page. Des textes descriptifs permettent aux utilisateurs de comprendre la destination sans contexte visuel.',
+      error: 'Référence ARIA cassée',
+      before: '<nav aria-labelledby="skip-links-label"> … </nav>',
+      after: '<nav aria-label="Liens d\'évitement"> … </nav>  // ou ajouter <span id="skip-links-label">Liens d\'évitement</span>',
+      explanation: 'Une référence ARIA cassée empêche l\'AT d\'annoncer correctement le label.',
       impact: 'Élevé'
     }
   ]
@@ -86,6 +94,24 @@ const WaveAudit = () => {
           <p className="text-xl">
             Découverte de l'accessibilité numérique avec l'outil WAVE
           </p>
+          <div className="mt-4 flex flex-col md:flex-row md:items-center md:space-x-4 space-y-2 md:space-y-0">
+            <a
+              href="https://www.savigny-le-temple.fr/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center bg-white/20 px-3 py-1 rounded-full text-sm hover:bg-white/30 transition"
+            >
+              <i className="fas fa-link mr-2" aria-hidden="true"></i>
+              Site audité: savigny-le-temple.fr
+              <i className="fas fa-external-link-alt ml-2 text-xs" aria-hidden="true"></i>
+            </a>
+            <div className="flex flex-wrap gap-2 text-sm">
+              <span className="bg-red-500/30 px-2 py-1 rounded">2 erreurs</span>
+              <span className="bg-yellow-500/30 px-2 py-1 rounded">10 alertes</span>
+              <span className="bg-pink-500/30 px-2 py-1 rounded">9 contrastes</span>
+              <span className="bg-blue-500/30 px-2 py-1 rounded">50 ARIA</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -217,13 +243,16 @@ const WaveAudit = () => {
           </h2>
           <div className="overflow-x-auto">
             <table className="min-w-full bg-white shadow-md rounded-lg overflow-hidden">
+              <caption className="sr-only">
+                Résultats WAVE pour savigny-le-temple.fr : 2 erreurs (1 image sans texte alternatif, 1 référence ARIA cassée), 9 erreurs de contraste, 10 alertes, 50 éléments ARIA détectés.
+              </caption>
               <thead className="bg-purple-600 text-white">
                 <tr>
-                  <th className="px-6 py-4 text-left font-semibold">Type</th>
-                  <th className="px-6 py-4 text-left font-semibold">Élément concerné</th>
-                  <th className="px-6 py-4 text-left font-semibold">Localisation</th>
-                  <th className="px-6 py-4 text-left font-semibold">Impact pour l'utilisateur</th>
-                  <th className="px-6 py-4 text-left font-semibold">Solution proposée</th>
+                  <th scope="col" className="px-6 py-4 text-left font-semibold">Type</th>
+                  <th scope="col" className="px-6 py-4 text-left font-semibold">Élément concerné</th>
+                  <th scope="col" className="px-6 py-4 text-left font-semibold">Localisation</th>
+                  <th scope="col" className="px-6 py-4 text-left font-semibold">Impact pour l'utilisateur</th>
+                  <th scope="col" className="px-6 py-4 text-left font-semibold">Solution proposée</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
@@ -246,6 +275,52 @@ const WaveAudit = () => {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+      </div>
+
+      {/* Detailed breakdown by location */}
+      <div className="section-container">
+        <h2 className="section-title text-center">
+          <i className="fas fa-list-ul mr-2"></i>
+          Résumé WAVE détaillé (localisation des problèmes)
+        </h2>
+        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          <div className="card">
+            <h3 className="font-semibold mb-3 text-purple-600">En-tête (header)</h3>
+            <ul className="space-y-2 text-sm text-gray-700">
+              <li>• Image liée: logo principal — <strong>alt manquant</strong> (ajouter alt="Ville de Savigny-le-Temple").</li>
+              <li>• <code>aria-labelledby="skip-links-label"</code> — <strong>référence ARIA cassée</strong> (créer l’élément avec id="skip-links-label" ou remplacer par un libellé visible).</li>
+            </ul>
+          </div>
+          <div className="card">
+            <h3 className="font-semibold mb-3 text-purple-600">Section « Brèves »</h3>
+            <ul className="space-y-2 text-sm text-gray-700">
+              <li>• Pictogrammes début de paragraphe — <strong>alt manquant</strong> (mettre <code>alt=""</code> si décoratifs, sinon décrire la signification).</li>
+              <li>• Hiérarchie titres: H2 « Brèves » puis H3 par carte — vérifier absence de <strong>saut de niveau</strong> sur l’ensemble de la page.</li>
+            </ul>
+          </div>
+          <div className="card">
+            <h3 className="font-semibold mb-3 text-purple-600">Carte d’actualité (ICPE)</h3>
+            <ul className="space-y-2 text-sm text-gray-700">
+              <li>• Pictogrammes près des titres/boutons — <strong>alt manquant</strong> (mettre <code>alt=""</code> si décoratifs).</li>
+              <li>• Boutons/lien « En savoir plus » — risque de <strong>liens redondants</strong> si la carte entière est cliquable en plus du lien texte.</li>
+            </ul>
+          </div>
+          <div className="card">
+            <h3 className="font-semibold mb-3 text-purple-600">Accès rapides (grille d’icônes)</h3>
+            <ul className="space-y-2 text-sm text-gray-700">
+              <li>• Images liées d’illustration — <strong>alt non pertinent</strong> ou manquant (remplacer par un texte décrivant la destination du lien, ex. « Portail famille »).</li>
+              <li>• Plusieurs éléments contribuent aux <strong>9 erreurs de contraste</strong> (icônes/badges colorés). Augmenter le contraste ou ajouter texte alternatif suffisant.</li>
+            </ul>
+          </div>
+          <div className="card md:col-span-2">
+            <h3 className="font-semibold mb-3 text-purple-600">Autres points globaux</h3>
+            <ul className="space-y-2 text-sm text-gray-700">
+              <li>• <strong>10 alertes</strong> (vérifications manuelles: titres, liens, alternatives).</li>
+              <li>• <strong>1 accesskey</strong> détecté — éviter pour ne pas entrer en conflit avec raccourcis système.</li>
+              <li>• <strong>50 ARIA</strong> dont <code>aria-hidden</code>, <code>aria-expanded</code>, <code>aria-label</code> — vérifier cohérence et utilité de chaque attribut.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -347,20 +422,20 @@ const WaveAudit = () => {
             <div className="text-white">
               <h3 className="text-xl font-semibold mb-4">
                 <i className="fas fa-exclamation-circle mr-2"></i>
-                Problèmes majeurs identifiés
+                Problèmes majeurs identifiés (savigny-le-temple.fr)
               </h3>
               <ul className="space-y-2 mb-6">
                 <li className="flex items-start">
                   <i className="fas fa-circle text-red-300 text-xs mt-2 mr-3"></i>
-                  <span><strong>6 erreurs critiques</strong> affectant directement l'accessibilité</span>
+                  <span><strong>2 erreurs</strong> (logo sans alt; aria-labelledby cassé)</span>
+                </li>
+                <li className="flex items-start">
+                  <i className="fas fa-circle text-pink-300 text-xs mt-2 mr-3"></i>
+                  <span><strong>9 erreurs de contraste</strong> (badges/icônes, accès rapides, éléments colorés)</span>
                 </li>
                 <li className="flex items-start">
                   <i className="fas fa-circle text-orange-300 text-xs mt-2 mr-3"></i>
-                  <span><strong>Manque de structure sémantique</strong> (titres, labels, landmarks)</span>
-                </li>
-                <li className="flex items-start">
-                  <i className="fas fa-circle text-yellow-300 text-xs mt-2 mr-3"></i>
-                  <span><strong>Problèmes de contraste</strong> sur plusieurs éléments interactifs</span>
+                  <span><strong>10 alertes</strong> (liens redondants, niveaux de titres, accesskey)</span>
                 </li>
               </ul>
 
@@ -370,16 +445,16 @@ const WaveAudit = () => {
               </h3>
               <div className="space-y-3">
                 <div className="bg-white/20 rounded-lg p-3">
-                  <strong>1. Ajouter les attributs alt manquants</strong>
-                  <p className="text-sm mt-1 opacity-90">Impact immédiat sur l'accessibilité pour les utilisateurs de lecteurs d'écran</p>
+                  <strong>1. Ajouter l'alt sur le logo lié</strong>
+                  <p className="text-sm mt-1 opacity-90">Annonce correcte de la marque et de la destination</p>
                 </div>
                 <div className="bg-white/20 rounded-lg p-3">
-                  <strong>2. Corriger les contrastes de couleurs</strong>
-                  <p className="text-sm mt-1 opacity-90">Améliore la lisibilité pour tous, particulièrement les personnes malvoyantes</p>
+                  <strong>2. Corriger les contrastes (9 occurrences)</strong>
+                  <p className="text-sm mt-1 opacity-90">Ajuster couleurs ou ajouter texte contrasté</p>
                 </div>
                 <div className="bg-white/20 rounded-lg p-3">
-                  <strong>3. Restructurer les formulaires avec labels appropriés</strong>
-                  <p className="text-sm mt-1 opacity-90">Facilite la navigation et la compréhension des champs</p>
+                  <strong>3. Corriger la référence ARIA cassée</strong>
+                  <p className="text-sm mt-1 opacity-90">Utiliser aria-label ou créer l’élément manquant</p>
                 </div>
               </div>
 
